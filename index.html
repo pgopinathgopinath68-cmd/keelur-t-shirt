@@ -1,0 +1,237 @@
+<form action="http://localhost:8004/submit" method="POST">
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Keelur T-Shirt App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f1f1f1);
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header styling */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0077b6;
+      color: white;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .header img {
+      height: 60px;   /* adjust size as needed */
+      margin-right: 15px;
+      border-radius: 8px; /* optional rounded corners */
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 500px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+    h2 {
+      text-align: center;
+      color: #0077b6;
+      margin-bottom: 25px;
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      color: #333;
+    }
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border 0.3s;
+    }
+    input[type="text"]:focus, input[type="number"]:focus {
+      border: 1px solid #0077b6;
+      outline: none;
+    }
+    .radio-group {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      background: #f8f9fa;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      transition: background 0.3s, border 0.3s;
+    }
+    .radio-option:hover {
+      background: #e3f2fd;
+      border: 1px solid #0077b6;
+    }
+    .radio-option input {
+      margin-right: 6px;
+    }
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      margin-top: 25px;
+      background: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    input[type="submit"]:hover {
+      background: #023e8a;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top header with logo + name -->
+  <div class="header">
+    <img src="logoimage.jpeg" alt="Keelur Logo">
+    <h1>Keelur T-Shirt App</h1>
+  </div>
+
+  <div class="container">
+    <h2>T-Shirt Order Form</h2>
+    <form>
+      <!-- Identification Name -->
+      <label for="idname">Identification Name:</label>
+      <input type="text" id="idname" name="idname" required>
+
+      <!-- Size -->
+      <label for="size">T-Shirt Size (Number):</label>
+      <input type="number" id="size" name="size" required>
+
+      <!-- Sleeve Type -->
+      <label>Sleeve Type:</label>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" id="fullhand" name="sleeve" value="Full Hand" required>
+          <label for="fullhand">Full Hand</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="halfhand" name="sleeve" value="Half Hand">
+          <label for="halfhand">Half Hand</label>
+        </div>
+      </div>
+
+      <!-- Pocket Option -->
+      <label>Pocket:</label>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" id="withpocket" name="pocket" value="With Pocket" required>
+          <label for="withpocket">With Pocket</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="nopocket" name="pocket" value="No Pocket">
+          <label for="nopocket">No Pocket</label>
+        </div>
+      </div>
+
+      <!-- Detail Type -->
+      <label>Choose T-Shirt Detail Type:</label>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" id="nameonly" name="detailtype" value="Name Only" required>
+          <label for="nameonly">Name Only</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="numberonly" name="detailtype" value="Number Only">
+          <label for="numberonly">Number Only</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="samyonly" name="detailtype" value="Samy Only">
+          <label for="samyonly">Samy Only</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="namenumber" name="detailtype" value="Name & Number">
+          <label for="namenumber">Name & Number</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="namesamy" name="detailtype" value="Name & Samy">
+          <label for="namesamy">Name & Samy</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="fullempty" name="detailtype" value="Full Empty">
+          <label for="fullempty">Full Empty</label>
+        </div>
+      </div>
+
+      <!-- Dynamic Fields -->
+      <div id="nameField" class="hidden">
+        <label for="tshirtname">T-Shirt Name:</label>
+        <input type="text" id="tshirtname" name="tshirtname">
+      </div>
+
+      <div id="numberField" class="hidden">
+        <label for="tshirtnumber">T-Shirt Number:</label>
+        <input type="number" id="tshirtnumber" name="tshirtnumber">
+      </div>
+
+      <div id="samyField" class="hidden">
+        <label for="tshirtsamy">T-Shirt Samy:</label>
+        <input type="text" id="tshirtsamy" name="tshirtsamy">
+      </div>
+
+      <!-- Submit -->
+      <input type="submit" value="Submit">
+    </form>
+  </div>
+
+  <script>
+    const detailOptions = document.querySelectorAll('input[name="detailtype"]');
+    const nameField = document.getElementById('nameField');
+    const numberField = document.getElementById('numberField');
+    const samyField = document.getElementById('samyField');
+
+    detailOptions.forEach(option => {
+      option.addEventListener('change', function() {
+        nameField.classList.add('hidden');
+        numberField.classList.add('hidden');
+        samyField.classList.add('hidden');
+
+        if (this.value === "Name Only") {
+          nameField.classList.remove('hidden');
+        } else if (this.value === "Number Only") {
+          numberField.classList.remove('hidden');
+        } else if (this.value === "Samy Only") {
+          samyField.classList.remove('hidden');
+        } else if (this.value === "Name & Number") {
+          nameField.classList.remove('hidden');
+          numberField.classList.remove('hidden');
+        } else if (this.value === "Name & Samy") {
+          nameField.classList.remove('hidden');
+          samyField.classList.remove('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+
+
